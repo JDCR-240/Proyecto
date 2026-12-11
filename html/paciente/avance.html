@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi avance — QeroHealth</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/app.css">
+    <link rel="stylesheet" href="../../css/avance.css">
+</head>
+<body class="app-body">
+
+    <!-- HEADER SUPERIOR -->
+    <header class="app-header">
+        <div class="container app-header-inner">
+            <a href="panel.html" class="logo-group">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                </div>
+                <span class="logo-title">QeroHealth</span>
+            </a>
+
+            <div class="app-header-right">
+                <nav class="app-nav" aria-label="Navegación de paciente">
+                    <a href="panel.html" class="app-nav-link">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="mi-rutina.html" class="app-nav-link">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Mi rutina</span>
+                    </a>
+                    <a href="avance.html" class="app-nav-link active">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Mi avance</span>
+                    </a>
+                    <a href="recursos.html" class="app-nav-link">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Recursos</span>
+                    </a>
+                    <a href="../ayuda.html" class="app-nav-link">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>Ayuda</span>
+                    </a>
+                </nav>
+
+                <a href="../cuenta.html" class="app-nav-link app-nav-account" aria-label="Mi cuenta" title="Mi cuenta">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <button type="button" id="btn-open-logout" class="app-nav-link app-nav-exit" aria-label="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Salir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main">
+        <div class="container fade-in">
+
+            <!-- CABECERA -->
+            <section class="av-header">
+                <div>
+                    <span class="av-kicker">Rutina actual · Esta semana</span>
+                    <h1 class="page-title">Mi avance</h1>
+                    <p id="av-subtitle" class="av-subtitle">
+                        Revisa tu progreso de esta semana en tu rutina asignada.
+                    </p>
+                </div>
+
+                <a href="mi-rutina.html" class="btn btn-primary btn-interactive av-cta-top">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Ir a mi rutina</span>
+                </a>
+            </section>
+
+                <!-- PANEL PRINCIPAL DE AVANCE SEMANAL -->
+            <div class = "av-top-grid">
+                <section class="av-hero-card">
+                    <div class="av-hero-top">
+                        <div>
+                            <span class="av-routine-label">Rutina activa</span>
+                            <h2 id="av-routine-name" class="av-routine-name">Rutina actual</h2>
+                            <p id="av-last-activity" class="av-last-activity">Última actividad: Hoy</p>
+                        </div>
+
+                        <div id="av-status-badge" class="av-status-badge is-amber">
+                            <i class="fa-solid fa-circle"></i>
+                            <span>En progreso</span>
+                        </div>
+                    </div>
+
+                    <div class="av-ring-wrap">
+                        <span class="av-pct-caption">Avance semanal de la rutina actual</span>
+                        <div class="av-progress-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="av-progress-bar">
+                            <div class="av-ring-center">
+                                <strong id="av-pct-value" class="av-pct-value">0%</strong>
+                                <span class="av-ring-sub">Rutina actual</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="av-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="av-progress-bar">
+                        <div id="av-progress-fill" class="av-progress-fill" style="width: 0%;"></div>
+                    </div>
+
+                    <p id="av-motivational-msg" class="av-motivational-msg">
+                        Cada ejercicio completado suma a tu recuperación. Avanza a tu propio ritmo.
+                    </p>
+                </section>
+
+                <!-- TARJETAS DE RESUMEN DE LA RUTINA ACTUAL -->
+                <section class="av-metrics-grid" aria-label="Resumen de ejercicios de la rutina actual">
+                    <article class="av-metric-card av-card-green">
+                        <div class="av-metric-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <span class="av-metric-label">Completados</span>
+                            <strong id="av-completed-count" class="av-metric-val">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="av-metric-card av-card-amber">
+                        <div class="av-metric-icon">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                        <div>
+                            <span class="av-metric-label">Pendientes</span>
+                            <strong id="av-pending-count" class="av-metric-val">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="av-metric-card av-card-blue">
+                        <div class="av-metric-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <span class="av-metric-label">Tiempo estimado</span>
+                            <strong id="av-total-time" class="av-metric-val">0 min</strong>
+                        </div>
+                    </article>
+                </section>
+            </div>
+            <!-- DETALLE DE EJERCICIOS DE LA RUTINA ACTUAL -->
+            <section class="av-list-section">
+                <div class="av-list-head">
+                    <h2 class="block-title">Estado de tus ejercicios</h2>
+                    <span id="av-list-summary" class="av-list-summary">0 de 0 listos</span>
+                </div>
+
+                <div id="av-exercises-list" class="av-exercises-list">
+                    <!-- Se llena desde avance.js -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- OVERLAY: CERRAR SESIÓN -->
+    <div id="logout-modal" class="modal-overlay hidden">
+        <div class="modal-card fade-in">
+            <div class="modal-icon-danger">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+            <h2 class="modal-title">¿Cerrar sesión?</h2>
+            <p class="modal-desc">¿Estás seguro de que quieres salir de tu cuenta?</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-cancel-logout" class="btn btn-outline w-full justify-center btn-interactive">
+                    Continuar
+                </button>
+                <button type="button" id="btn-confirm-logout" class="btn btn-danger w-full justify-center btn-interactive">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/data.js"></script>
+    <script src="../../js/avance.js"></script>
+</body>
+</html>
